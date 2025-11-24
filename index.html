@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Interno - XYZ (TikTok Style)</title>
+    <style>
+        /* ========================================= */
+        /* CSS para o Design (TikTok DM) */
+        /* ========================================= */
+
+        /* Estilos Globais e Container Principal */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Usar 100vh em vez de 100% para ocupar toda a altura da viewport */
+            height: 100vh; 
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 375px; /* Largura de celular */
+            height: 100%;
+            max-height: 812px; /* Altura de celular */
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        /* 1. Cabeçalho (Header) */
+        .chat-header {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eeeeee;
+            background-color: #ffffff;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .header-left span {
+            margin-left: 10px;
+        }
+
+        .icon {
+            font-size: 24px;
+            color: #161823;
+            cursor: pointer;
+        }
+
+        /* 2. Área de Perfil Fixo (Antonio) - Como na imagem de referência */
+        .user-profile {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            flex-shrink: 0; /* Garante que não encolhe */
+        }
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            object-fit: cover;
+            /* Usando uma imagem placeholder para Antonio */
+            background-image: url('https://i.imgur.com/kS5x87J.png');
+            background-size: cover;
+            display: block;
+            margin: 0 auto 10px;
+        }
+        .profile-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 5px 0 0;
+        }
+        .profile-handle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .profile-stats {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.5;
+        }
+        
+        /* 3. Área de Mensagens */
+        #mensagens {
+            flex-grow: 1;
+            padding: 15px 15px;
+            list-style: none;
+            margin: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        /* Balões de Mensagem */
+        #mensagens li {
+            max-width: 80%;
+            padding: 10px 12px;
+            border-radius: 20px;
+            line-height: 1.4;
+            color: #000;
+            word-wrap: break-word;
+            position: relative;
+            /* Garante que o nome do usuário fique visível antes da mensagem */
+            white-space: pre-wrap; 
+        }
+
+        /* Mensagens Recebidas (Usuários do chat, exceto você) */
+        #mensagens li:nth-child(odd) { 
+            background-color: #EFEFEF; /* Cinza claro */
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* Mensagens Enviadas (Suas mensagens) */
+        #mensagens li:nth-child(even) { 
+            background-color: #58C9B9; /* Verde-água similar ao TikTok/WA */
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        /* 4. Rodapé/Input (Formulário) */
+        .chat-input-area {
+            padding: 10px 15px;
+            background-color: #ffffff;
+            border-top: 1px solid #eeeeee;
+            flex-shrink: 0;
+        }
+        
+        form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        #mensagem, #nome {
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 15px;
+            background-color: #f1f1f1;
+        }
+        
+        #nome {
+            width: 80px;
+            flex-shrink: 0;
+        }
+        
+        #mensagem {
+            flex-grow: 1;
+        }
+        
+        button {
+            background-color: #FE2C55; /* Cor do TikTok */
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        
+        <div class="chat-header">
+            <div class="header-left">
+                <span class="icon">&#x276E;</span> <span>Antonio</span>
+            </div>
+            <div class="header-right">
+                <span class="icon">...</span>
+            </div>
+        </div>
+
+        <div class="user-profile">
+            <div class="profile-pic"></div> 
+            <p class="profile-name">Antonio</p>
+            <p class="profile-handle">@antonio425</p>
+            <p class="profile-stats">36 videos · 227 followers</p>
+            <p class="profile-stats">You both follow Mediacorp and 29 others</p>
+        </div>
+        
+        <ul id="mensagens">
+            </ul>
+        
+        <div class="chat-input-area">
+            <form>
+                <input id="nome" placeholder="Seu nome de usuário" autocomplete="off" />
+                <input id="mensagem" placeholder="Sua mensagem" autocomplete="off" />
+                <button>Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      // =========================================
+      // Seu Lógica JavaScript (Inalterada)
+      // =========================================
+      
+      // Cria uma instância do Socket.IO
+      const socket = io();
+      // Seleciona o input do nome do usuário
+      const nomeInput = document.getElementById('nome');
+      // Seleciona o input da mensagem
+      const mensagemInput = document.getElementById('mensagem');
+      // Seleciona a lista de mensagens
+      const mensagens = document.getElementById('mensagens');
+
+      // Adiciona um evento de escuta para o envio do formulário
+      document.querySelector('form').addEventListener('submit', event => {
+        // Previne o envio padrão do formulário
+        event.preventDefault();
+        // Obtém o valor do input do nome do usuário
+        const nome = nomeInput.value;
+        // Obtém o valor do input da mensagem
+        const mensagem = mensagemInput.value;
+        
+        // Emite se os campos não estiverem vazios
+        nome.trim() && mensagem.trim() && socket.emit('chat message', { nome, mensagem });
+        
+        // Limpa o input da mensagem
+        mensagemInput.value = '';
+        // Desabilita o input do nome do usuário após a primeira mensagem
+        nomeInput.disabled = true; 
+        
+        // Rola para o final
+        mensagens.scrollTop = mensagens.scrollHeight;
+      });
+
+      // Adiciona um evento de escuta para o evento de mensagem recebido do servidor
+      socket.on('chat message', dados => {
+        // Cria um elemento de lista para exibir a mensagem
+        const lista = document.createElement('li');
+        
+        // Define o texto da mensagem (formato 'Nome: Mensagem')
+        // OBS: Isso é crucial para manter a lógica original do seu JS
+        lista.textContent = `${dados.nome}: ${dados.mensagem}`;
+        
+        // Adiciona o elemento de lista à lista de mensagens
+        mensagens.appendChild(lista);
+        
+        // Rola para o final após adicionar a nova mensagem
+        mensagens.scrollTop = mensagens.scrollHeight;
+      });
+    </script>
+</body>
+</html>
